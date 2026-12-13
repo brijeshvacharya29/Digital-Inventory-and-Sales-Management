@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block heading %}Dashboard{% endblock %}{% block content %}
+LIVE STORE OVERVIEW
+Good day, {{session.user}} 👋
+
+Here's what's happening with your inventory and sales.
+＋ New sale
+Today's revenue₹{{'%.2f'|format(sales.s)}}Sales collected today
+Today's profit₹{{'%.2f'|format(sales.p)}}Estimated gross profit
+Invoices today{{sales.n}}Completed transactions
+Products in catalog{{products|length}}{{low|length}} need restocking
+Low stock alerts
+Manage stock →
+{% if low %}{% for p in low %}{% endfor %}
+Product	In stock	Minimum	Status
+{{p.name}}{{p.sku}}	{{p.stock}}	{{p.min_stock}}	Restock
+{% else %}
+
+All stock levels look good.
+{% endif %}
+Quick actions
+▣
+Create invoiceCheckout customer and update stock
+→▤
+Manage inventoryAdd products or update stock
+→◷
+View analyticsRevenue, profit and top sellers
+→
+Best sellers
+Full report →
+{% for p in top %}{% else %}{% endfor %}
+Product	Units sold
+{{p.product_name}}	{{p.qty}}
+No sales yet. Create a demo sale in POS.
+{% endblock %}
