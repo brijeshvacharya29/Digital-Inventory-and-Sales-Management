@@ -1,0 +1,13 @@
+{% if session.get('user') %}
+▦ StockwiseINVENTORY + POS
+▥ Dashboard▤ Inventory▣ Billing / POS▧ Sales◷ Analytics
+{{session.user}}{{session.role}}↪ Sign out
+{% endif %}
+{% if session.get('user') %}
+STORE MANAGEMENT
+{% block heading %}Overview{% endblock %}
+● {{session.user}} {{session.role}}
+{% endif %}
+{% for msg in get_flashed_messages() %}
+{{msg}}
+{% endfor %}{% block content %}{% endblock %}
